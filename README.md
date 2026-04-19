@@ -1,1 +1,1 @@
-live Demo : (https://fuzailahmed_portfolio.surge.sh/)
+live Demo : (https://fuzailahmed-portfolio.vercel.app/)
