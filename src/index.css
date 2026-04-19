@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-color: #050505;
+    --text-main: #f8f9fa;
+    --text-muted: #737373;
+    --card-bg: #111111;
+    --border-color: rgba(255, 255, 255, 0.05);
+    --glow-color: rgba(196, 255, 0, 0.15);
+    --accent: #ff3366;
+  }
+
+  body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    transition: background-color 0.5s ease;
+    overflow-x: hidden;
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* Custom scrollbar for deep dark theme */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #000;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #333;
+    border-radius: 10px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #c4ff00;
+  }
+}
+
+@layer utilities {
+  .noise-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 50;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  }
+
+  .lux-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+  }
+  
+  .lux-nav {
+    background: rgba(5, 5, 5, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .text-outline {
+    -webkit-text-stroke: 1px var(--text-muted);
+    color: transparent;
+  }
+  
+  .text-outline:hover {
+    -webkit-text-stroke: 1px #c4ff00;
+    color: #c4ff00;
+  }
+}
