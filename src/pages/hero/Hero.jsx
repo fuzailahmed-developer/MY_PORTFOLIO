@@ -105,7 +105,7 @@ function Hero() {
             <button
               onClick={() =>
                 handleButtonClick(
-                  "https://drive.google.com/file/d/19QfyYT60jpet8Mh0JuUKt4AFauOFHzFp/view?usp=drive_link"
+                  "https://flowcv.com/resume/utg9ephbw6qj"
                 )
               }
               className="group px-8 py-4 border border-white/20 text-foreground font-bold tracking-widest uppercase hover:border-second hover:text-second transition-all duration-300 w-full sm:w-auto text-sm text-center"

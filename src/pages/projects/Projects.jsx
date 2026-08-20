@@ -9,19 +9,20 @@ import businessWeb from "../../assets/p1.png"
 import nexcent from "../../assets/p2.png"
 import restaurant from "../../assets/restaurant.png"
 import chatbot from "../../assets/chatbot.png"
+import maintainiq from '../../assets/maintain-iq.png'
 
 // Using a subset of projects for a more curated high-end feel
 const projectsData = [
   {
     id: 1,
-    image: toolsWebImg,
-    title: "Tailwind UI",
-    category: "React / Design",
-    liveDemoLink: "https://react-tailwind-ui-project-one.vercel.app/",
-    sourceCodeLink: "https://github.com/fuzailahmed-developer/React-Tailwind-UI-Project",
+    image: maintainiq,
+    title: "Maintain IQ",
+    category: "React / State",
+    liveDemoLink: "https://hackathon-project-five-delta.vercel.app/",
+    sourceCodeLink: "https://github.com/fuzailahmed-developer/HACKATHON_PROJECT",
   },
   {
-    id: 4,
+    id: 2,
     image: pizzaImg,
     title: "Pizza Delivery",
     category: "Next.js / App",
@@ -29,7 +30,7 @@ const projectsData = [
     sourceCodeLink: "https://github.com/fuzailahmed-developer/first-next_js-project",
   },
   {
-    id: 5,
+    id: 3,
     image: restaurant,
     title: "Restaurant App",
     category: "React / State",
@@ -37,12 +38,12 @@ const projectsData = [
     sourceCodeLink: "https://github.com/fuzailahmed-developer/react-restaurant-project",
   },
   {
-    id: 6,
-    image: chatbot,
-    title: "AI Chatbot",
-    category: "React / Gemini API",
-    liveDemoLink: "https://chatbot-react-gemini-roan.vercel.app/",
-    sourceCodeLink: "https://github.com/fuzailahmed-developer/chatbot-react-gemini",
+    id: 4,
+    image: toolsWebImg,
+    title: "Tailwind UI",
+    category: "React / Design",
+    liveDemoLink: "https://react-tailwind-ui-project-one.vercel.app/",
+    sourceCodeLink: "https://github.com/fuzailahmed-developer/React-Tailwind-UI-Project",
   }
 ];
 
@@ -66,7 +67,7 @@ function ProjectCard({ project, index }) {
           className="w-full h-full object-cover filter grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105"
         />
         <div className="absolute inset-0 bg-black/50 group-hover:bg-transparent transition-colors duration-500"></div>
-        
+
         {/* Hover View Project Badge */}
         <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
           <div className="w-24 h-24 rounded-full bg-second flex items-center justify-center text-black font-bold uppercase tracking-widest text-xs scale-50 group-hover:scale-100 transition-transform duration-500 ease-[0.77,0,0.175,1]">
@@ -74,7 +75,7 @@ function ProjectCard({ project, index }) {
           </div>
         </div>
       </div>
-      
+
       <div className="flex justify-between items-start border-b border-white/10 pb-6">
         <div>
           <Typography className="text-xl md:text-3xl font-bold font-poppins text-foreground tracking-tight group-hover:text-second transition-colors duration-300">
@@ -84,8 +85,8 @@ function ProjectCard({ project, index }) {
             {project.category}
           </Typography>
         </div>
-        
-        <button 
+
+        <button
           onClick={(e) => { e.stopPropagation(); handleButtonClick(project.sourceCodeLink); }}
           className="text-muted hover:text-white transition-colors p-2"
           aria-label="Code"
@@ -101,7 +102,7 @@ function Projects() {
   return (
     <div id="projects" className="py-32 min-h-screen relative z-10 border-t border-white/10">
       <div className="flex flex-col md:flex-row justify-between items-end mb-24 gap-8">
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, x: -50 }}
           whileInView={{ opacity: 1, x: 0 }}
           transition={{ duration: 1, ease: [0.77, 0, 0.175, 1] }}
@@ -117,18 +118,18 @@ function Projects() {
         </motion.div>
 
         <motion.div
-           initial={{ opacity: 0 }}
-           whileInView={{ opacity: 1 }}
-           transition={{ delay: 0.5, duration: 1 }}
-           viewport={{ once: true }}
-           className="hidden md:block w-1/3"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          transition={{ delay: 0.5, duration: 1 }}
+          viewport={{ once: true }}
+          className="hidden md:block w-1/3"
         >
           <Typography className="text-muted font-mono uppercase tracking-[0.2em] text-sm">
             Showcasing a curated selection of development projects. Focused on performance, architecture, and bold design.
           </Typography>
         </motion.div>
       </div>
-      
+
       <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-24 w-full">
         {projectsData.map((project, index) => (
           <div key={project.id} className={index % 2 !== 0 ? "md:mt-32" : ""}>
@@ -136,7 +137,7 @@ function Projects() {
           </div>
         ))}
       </div>
-      
+
       <div className="w-full flex justify-center mt-32">
         <Link
           to="/projects"
